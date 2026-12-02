@@ -2,6 +2,8 @@ from src.model.daftar_harga import DaftarHarga
 
 
 class PerintahKonsol:
+    """Penerjemah perintah konsol untuk daftar harga alat tani."""
+
     BANTUAN = (
         "Perintah tersedia: bantuan, daftar <hari>, "
         "harga <kode> <hari>, termurah <hari>"
