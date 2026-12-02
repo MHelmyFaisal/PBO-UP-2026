@@ -4,6 +4,7 @@
 from typing import Final
 
 from src.model.alat_tani import AlatTani
+from src.model.perontok import Perontok
 
 
 class PompaAir(AlatTani):
@@ -57,21 +58,21 @@ class PompaAir(AlatTani):
                 f"diterima {len(bagian)}"
             )
 
-        kode, nama, tarif, debit = bagian
+        kode, nama, tarif, kapasitas = bagian
 
         if not tarif.strip().isdigit():
             raise ValueError(
                 f"tarif harus berupa angka, diterima '{tarif}'"
             )
 
-        if not debit.strip().isdigit():
+        if not kapasitas.strip().isdigit():
             raise ValueError(
-                f"debit harus berupa angka, diterima '{debit}'"
+                f"kapasitas harus berupa angka, diterima '{kapasitas}'"
             )
 
         return cls(
             kode.strip(),
             nama.strip(),
             int(tarif.strip()),
-            int(debit.strip()),
+            int(kapasitas.strip()),
         )
